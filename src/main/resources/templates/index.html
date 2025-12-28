@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notes App</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 500px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+header {
+    background: #4f46e5;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+section {
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #111827;
+}
+
+.add-note form input,
+.add-note form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.add-note textarea {
+    height: 90px;
+    resize: none;
+}
+
+.add-note button {
+    width: 100%;
+    padding: 10px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.add-note button:hover {
+    background: #4338ca;
+}
+
+.view-notes {
+    background: #f9fafb;
+}
+
+.note-card {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid #4f46e5;
+}
+
+.note-card h3 {
+    margin-bottom: 5px;
+}
+
+.note-card p {
+    font-size: 14px;
+    color: #4b5563;
+}
+a{
+text-decoration:none;
+color:white;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>📝 Notes Application</h1>
+    </header>
+
+    <!-- ADD NOTE SECTION -->
+    <section class="add-note">
+        <h2>Add Note</h2>
+        <form action="http://localhost:8080/notes/create" method="post">
+            <input type="text" placeholder="title" name="title">
+            <textarea placeholder="Write your note here..." name="content"></textarea>
+            <button type="submit">Add Note</button>
+            
+          </form>
+           <br>
+          
+          <form action="http://localhost:8080/notes/all" method="get">
+           <button type="submit"><span><a href="all.html">All Notes</a></span></button>
+          </form>
+           <br>
+           
+          <form action="http://localhost:8080/notes/allList" method="get">
+          <button type="submit"><span><a href="editnote.html">Edit Notes</a></span></button>
+          </form>
+    </section>
+</div>
+
+</body>
+</html>
